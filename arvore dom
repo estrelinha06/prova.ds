@@ -1,0 +1,38 @@
+document
+└── html
+    ├── head
+    │   ├── meta (charset, viewport, etc.)
+    │   ├── title
+    │   └── link (CSS)
+    │
+    └── body
+        ├── header
+        │   └── h1
+        │       └── "Monitor de Hardware"
+        │
+        ├── main
+        │   └── div.container
+        │       ├── div.card (CPU)
+        │       │   ├── h2
+        │       │   │   └── "CPU"
+        │       │   └── p#cpu
+        │       │       └── "0%"
+        │       │
+        │       ├── div.card (RAM)
+        │       │   ├── h2
+        │       │   │   └── "RAM"
+        │       │   └── p#ram
+        │       │       └── "0 GB"
+        │       │
+        │       └── div.card (Temperatura)
+        │           ├── h2
+        │           │   └── "Temperatura"
+        │           └── p#temp
+        │               └── "0°C"
+        │
+        ├── footer
+        │   └── p
+        │       └── "Sistema de Monitoramento"
+        │
+        └── script
+            └── (JS que faz fetch em /api/status)

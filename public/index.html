@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Hardware</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Monitor de Hardware</h1>
+</header>
+
+<main>
+    <div class="container">
+
+        <!-- CPU -->
+        <div class="card" id="cpu-card">
+            <h2>CPU</h2>
+            <p id="cpu">--%</p>
+        </div>
+
+        <!-- RAM -->
+        <div class="card" id="ram-card">
+            <h2>RAM</h2>
+            <p id="ram">-- GB</p>
+        </div>
+
+        <!-- Temperatura -->
+        <div class="card" id="temp-card">
+            <h2>Temperatura</h2>
+            <p id="temp">--°C</p>
+        </div>
+
+    </div>
+</main>
+
+<footer>
+    <p>Sistema de Monitoramento</p>
+</footer>
+
+<script>
+async function atualizarDados() {
+    try {
+        const res = await fetch('/api/status');
+        const data = await res.json();
+
+        document.getElementById('cpu').textContent = data.cpu.toFixed(1) + '%';
+        document.getElementById('ram').textContent = data.ram.toFixed(1) + ' GB';
+        document.getElementById('temp').textContent = data.temp.toFixed(1) + '°C';
+
+        // alerta de temperatura
+        const tempCard = document.getElementById('temp-card');
+        if (data.temp > 80) {
+            tempCard.classList.add('alerta-critico');
+        } else {
+            tempCard.classList.remove('alerta-critico');
+        }
+
+    } catch (erro) {
+        console.error('Erro ao buscar dados:', erro);
+    }
+}
+
+// Atualiza a cada 2 segundos
+setInterval(atualizarDados, 2000);
+atualizarDados();
+</script>
+
+</body>
+</html>
